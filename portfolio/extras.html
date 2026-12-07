@@ -1,0 +1,151 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<META HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE">
+<META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
+<html>
+<head>
+  <title>Douglas Wan - Awards</title>
+  <link href='https://dyw.freepage.cc/portfolio/common.css' rel='stylesheet' type='text/css'>
+  <link href='http://fonts.googleapis.com/css?family=Lato:400,700' rel='stylesheet' type='text/css'>
+  <style>
+      center {
+			display:none
+			}
+		.divFAQ, .divAwards {
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			margin: 20px;
+		}
+		.divBox {
+      border: 1px solid darkgrey;
+      border-radius: 4px;
+      padding: 0 20px;
+      background-color: white;
+      font-size: 16;
+      align-self: center;
+      margin-bottom: 10px;
+			width: 320px;
+  	}
+		.divBox ul {
+			margin-top: 0;
+		}	
+		.divAwardPhotos {
+			display: flex;
+			flex-direction: row;
+			width: 100%;
+			justify-content: center;
+	  }
+		.divTrophyRow1, .divTrophyRow2 {
+			display: flex;
+			flex-direction: row;
+			margin: 0 20px;
+	  }	
+		.divTrophyRow1 img {
+			height: 400px;
+		}
+		.divTrophyRow2 img {
+			width: 250px;
+		}
+		.divAward1 img {
+			width: 250px;
+		}
+		.divAward2 img {
+			width: 250px;
+		}
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+          integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+          crossorigin="anonymous"></script>
+  <script>
+		$(function() {
+			var ts = new Date().valueOf();
+			/*
+			var cssFile = "https://dyw.freepage.cc/portfolio/common.css?"+ ts;
+			$("<link/>", {
+				rel: "stylesheet",
+				type: "text/css",
+				href: cssFile
+			}).appendTo("head");
+			*/
+			
+			var jsFile = "https://dyw.freepage.cc/portfolio/common.js?"+ ts;
+			$.getScript(jsFile, function( data, textStatus, jqxhr ) {
+				home_getTopBar($("#divTopBar"));
+			});
+		});
+  </script>
+</head>
+<body>
+	<div id="divMain"> 
+		<div id="divTopBar"></div>
+		<div id="divMainBody">
+
+			<div class="divFAQ">
+				<div class="divBox">
+					<h2><u>FAQ</u>:</h2>
+
+					<h3>Q: Are you a U.S. Citizen?</h3>
+					<p><b>A:</b> Yes, I am a U.S. Citizen.  I have a U.S. Passport.</p>
+
+					<h3>Q: Do you need sponsorship to work in the United States?</h3>
+					<p><b>A:</b> No, I do not need sponsorship to work in the United States, I am a U.S. Citizen.</p>
+
+					<h3>Q: What is the highest level of education you achieved?</h3>
+					<p><b>A:</b> I got my Bachelors degree in Computer Science at NYU in 1995.  According to <a href="https://www.nyu.edu/students/student-information-and-resources/registration-records-and-graduation/transcripts-certifications-grades/verifications.html#third_parties" target="_blank">
+						NYU, you can use NSC to verify</a>.
+					  At NYU, the Computer Science department is in the 
+						<a href="https://cims.nyu.edu/dynamic/" target="_blank">Courant Institute of Mathematical Sciences</a>.</p>
+
+					<h3>Q: What languages do you speak?</h3>
+					<p><b>A:</b> Mostly English and a little bit of Cantonese (Chinese).  I lived in NYC since I was four years old. 
+						I went through Pre-K thru 12 and higher all in NYC.
+					</p>
+
+					<h3>Q: What is your current location?</h3>
+					<p><b>A:</b> I am located in the NYC Tri-State area.  Currently in New Jersey to be a little more specific.</p>
+
+					<h3>Q: Are you willing to work in the office?</h3>
+					<p><b>A:</b> Yes, my preference is to commute and work in an office, preferably somewhere in or near Manhattan.</p>
+
+					<h3>Q: Are you willing to work remotely (or hybrid)?</h3>
+					<p><b>A:</b> Sure, but my preference is to work in an appropriate work environment where teams can 
+						collaborate in-person whenever necessary.</p>
+
+				</div>
+      </div>
+
+		  <div class="divAwards">
+				<div class="divBox">
+					<h2><u>Awards</u>:</h2>
+
+					New York City High School Programming Contest - 1991<br/>
+					<br/>
+	
+					<b>BASIS* Borowide - 1st Place</b><br/>
+					<br/>
+
+					<div class="divAwardPhotos">
+						<div class="divTrophy">
+							<div class="divTrophyRow1">
+								<div><img src="trophy1.jpg"></div>
+								<div><img src="trophy2.jpg"></div>
+							</div>
+							<div class="divTrophyRow2">
+								<img src="trophy3.jpg">
+							</div>
+							<div class="divAwards">
+								<div class="divAward1"><img src="award1.jpg"></div>
+								<div class="divAward2"><img src="award2.jpg"></div>
+							</div>
+						</div>
+					</div>
+
+					<i>*BASIS = Brooklyn and Staten Island</i><br/>
+					<br/>
+				</div>	
+			</div>
+
+		</div>
+	</div>
+</body>
+</html>

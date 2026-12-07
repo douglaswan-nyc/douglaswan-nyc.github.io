@@ -1,0 +1,166 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<META HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE">
+<META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
+<html>
+<head>
+  <title>Douglas Wan</title>
+  <link href='https://dyw.freepage.cc/portfolio/common.css' rel='stylesheet' type='text/css'>
+  <link href='http://fonts.googleapis.com/css?family=Lato:400,700' rel='stylesheet' type='text/css'>
+  <style>
+    center {
+      display:none
+    }
+  .imgProfile {
+			float: left;
+			border: 1px solid transparent;
+			border-radius: 8px;
+			box-shadow: 0 30px 40px rgb(0 0 0 / 25%);
+			margin: 14px 20px 30px 0;
+			height: 150px;
+	  }
+	  .divProfileInfo {
+			display: flex;
+			justify-content: center;
+		}
+		.divProfileBox {
+			width: 500px;
+      border: 1px solid darkgrey;
+      border-radius: 4px;
+      padding: 0 20px;
+      background-color: white;
+      font-size: 14px;
+  	}
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+          integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+          crossorigin="anonymous"></script>
+	<script id="imcScript" type="module"></script>
+	<script>
+    var imc = {};
+    imc.pagename = "op.html";
+    var connectCallback = function(evt) {
+      var message = {};
+      message.type = "pv";
+      message.an = "op";
+      message.pn = imc.pagename;
+      imc.sendMessage(imc.serverbot, message);
+      imc.disconnect();
+    }
+
+		$(function() {
+			var ts = new Date().valueOf();
+			/*
+			var cssFile = "https://dyw.freepage.cc/portfolio/common.css?"+ ts;
+			$("<link/>", {
+				rel: "stylesheet",
+				type: "text/css",
+				href: cssFile
+			}).appendTo("head");
+			*/
+			
+			var jsFile = "https://dyw.freepage.cc/portfolio/common.js?"+ ts;
+			$.getScript(jsFile, function( data, textStatus, jqxhr ) {
+				home_getTopBar($("#divTopBar"));
+				home_setupPopupIFrame();
+			});
+			
+			var curryear = new Date().getFullYear();
+			var numyears = curryear - 2001;
+			$("#numyears").html(numyears);
+		});
+  </script>
+</head>
+<body>
+	<div id="divMain"> 
+		<div id="divTopBar"></div>
+		<div id="divMainBody">
+			<div class="divProfileInfo">
+				<div class="divProfileBox">
+					<img class="imgProfile" src="headphone_doug.png">
+					<p><b>Douglas Wan</b><br>
+					Web Application Developer<br>
+					
+					<p>Douglas have over <span id="numyears">20</span> years professional experience working as a web application developer.
+					He have experience working in all the major web browsers; including Chrome, Firefox, Internet Explorer, Opera, and Safari
+					for both desktop and mobile platforms.  He is highly skilled in using the web browser for
+					<a href="http://en.wikipedia.org/wiki/Document_Object_Model" class="popup-link" target="popupframe">DOM</a>
+					inspection, resolving
+					<a href="http://en.wikipedia.org/wiki/CSS" class="popup-link" target="popupframe">CSS</a> 
+					<a href="http://en.wikipedia.org/wiki/Cascading_Style_Sheets#Specificity" class="popup-link" target="popupframe">specificity</a>,
+					monitoring <a href="http://en.wikipedia.org/wiki/Ajax_(programming)" class="popup-link" target="popupframe">ajax</a> request/response,
+					debugging with the console, using stack traces, watch expressions and stepping through breakpoints.
+					Douglas have created web applications using various open source
+					<a href="http://en.wikipedia.org/wiki/JavaScript" class="popup-link" target="popupframe">JavaScript</a> libraries including
+					<a href="http://en.wikipedia.org/wiki/Prototype_JavaScript_Framework" class="popup-link" target="popupframe">Prototype</a>,
+					<a href="http://en.wikipedia.org/wiki/Jquery" class="popup-link" target="popupframe">jQuery</a>,
+					<a href="http://en.wikipedia.org/wiki/JQuery_Mobile" class="popup-link" target="popupframe">jQuery Mobile</a>,
+					<a href="http://en.wikipedia.org/wiki/Extjs" class="popup-link" target="popupframe">ExtJS</a>,
+					<a href="https://en.wikipedia.org/wiki/Bindows" class="popup-link" target="popupframe">Bindows</a>,
+					<a href="http://en.wikipedia.org/wiki/Bootstrap_(front-end_framework)" class="popup-link" target="popupframe">Bootstrap</a>, and
+					<a href="http://en.wikipedia.org/wiki/Openlayers" class="popup-link" target="popupframe">OpenLayers</a>
+					He have also developed in various back-end web technologies including	CGI-Expert
+					(<a href="http://en.wikipedia.org/wiki/Delphi_(programming_language)" class="popup-link" target="popupframe">Delphi</a>),
+					<a href="http://en.wikipedia.org/wiki/Php" class="popup-link" target="popupframe">PHP</a>,
+					<a href="http://en.wikipedia.org/wiki/PRADO_(framework)" class="popup-link" target="popupframe">PRADO framework</a>,
+					<a href="http://en.wikipedia.org/wiki/Active_server_pages" class="popup-link" target="popupframe">ASP</a>, and
+					<a href="http://en.wikipedia.org/wiki/Asp.net" class="popup-link" target="popupframe">ASP.NET</a>
+					(<a href="http://en.wikipedia.org/wiki/C_Sharp_(programming_language)" class="popup-link" target="popupframe">C#</a>).
+					(see my <b><a href="portfolio.html">Portfolio</a></b> and
+					<b><a href="resume.html">Resume</a></b> for details).</p>
+
+					<p>Douglas started programming on the
+					<a href="http://en.wikipedia.org/wiki/Commodore_64" class="popup-link" target="popupframe">Commodore 64</a>
+					at the age of 13. He taught himself
+					<a href="http://en.wikipedia.org/wiki/Commodore_BASIC" class="popup-link" target="popupframe">Commodore BASIC</a>
+					and
+					<a href="http://en.wikipedia.org/wiki/MOS_Technology_6502" class="popup-link" target="popupframe">6502 assembly language</a>
+					by reading through books and	magazines. (see <b><a href="references.html#books">References</a></b> for details).
+
+					Many of these publications were filled with
+					<a href="http://en.wikipedia.org/wiki/Type-in_program" class="popup-link" target="popupframe">type-in programs</a>
+					where he would customize the published code.</p>
+					
+					<p>Douglas attended
+					<a href="http://en.wikipedia.org/wiki/Brooklyn_Technical_High_School" class="popup-link" target="popupframe">Brooklyn Technical High School</a>
+					from 1987 to 1991, where he mastered
+					<a href="http://en.wikipedia.org/wiki/Quickbasic" class="popup-link" target="popupframe">QuickBASIC</a>
+					and was competing in various citywide computer contests.  He won first place for the boroughs of Brooklyn and Staten Island
+					in the 1991 New York City High School Programming Competition (see <b><a href="extras.html">Extras</a></b>).  Douglas also learned
+					<a href="http://en.wikipedia.org/wiki/Turbo_Pascal" class="popup-link" target="popupframe">Turbo Pascal</a> and
+					<a href="http://en.wikipedia.org/wiki/Turbo_Assembler" class="popup-link" target="popupframe">Turbo Assembler</a>
+					in Brooklyn Technical High School.</p>
+					
+					<p>Douglas attended
+					<a href="http://en.wikipedia.org/wiki/Nyu" class="popup-link" target="popupframe">NYU</a>
+					from 1991 to 1995, majoring in
+					<a href="http://cs.nyu.edu/web/index.html" class="popup-link" target="popupframe">Computer Science</a>.
+					Some of the computer courses he took at NYU included Object-Oriented Programming in
+					<a href="http://en.wikipedia.org/wiki/C%2B%2B" class="popup-link" target="popupframe">C++</a>,
+					Data Structures and Algorithms,
+					<a href="http://en.wikipedia.org/wiki/Discrete_mathematics" class="popup-link" target="popupframe">Discrete Mathematics</a>,
+					Computer Architecture, Distributed Networking,
+					<a href="http://en.wikipedia.org/wiki/Adobe_Director" class="popup-link" target="popupframe">Macromedia Director</a>,
+					<a href="http://en.wikipedia.org/wiki/Adobe_Photoshop" class="popup-link" target="popupframe">Adobe Photoshop</a>,
+					<a href="http://en.wikipedia.org/wiki/Adobe_Premiere_Pro" class="popup-link" target="popupframe">Adobe Premiere</a>,
+					Operating Systems, Database, and Compiler Design.  While studying at NYU, Douglas taught himself
+					<a href="http://en.wikipedia.org/wiki/HTML" class="popup-link" target="popupframe">HTML</a>
+					in the UNIX environment using the
+					<a href="http://en.wikipedia.org/wiki/Lynx_web_browser" class="popup-link" target="popupframe">Lynx</a>
+					text-based web browser.  He then went on to develop personal web pages using the
+					<a href="http://en.wikipedia.org/wiki/Mosaic_(web_browser)" class="popup-link" target="popupframe">Mosaic</a>,
+					<a href="http://en.wikipedia.org/wiki/SlipKnot_(web_browser)" class="popup-link" target="popupframe">SlipKnot</a>,
+					and
+					<a href="http://en.wikipedia.org/wiki/Netscape_(web_browser)" class="popup-link" target="popupframe">Netscape</a>
+					web browsers on
+					<a href="http://en.wikipedia.org/wiki/Windows_3.1x" class="popup-link" target="popupframe">Windows 3.1</a>.
+					In 1995, Douglas received his Bachelors Degree in Computer Science at NYU.</p>
+					
+					<p style="display:none">Douglas is passionate about web application development.  He is excited about where web technologies such as
+					<a href="http://en.wikipedia.org/wiki/Responsive_web_design" class="popup-link" target="popupframe">responsive web design</a> and the
+					<a href="http://en.wikipedia.org/wiki/Mobile_Web" class="popup-link" target="popupframe">mobile web</a> are heading.</p>
+				</div>
+			</div>	
+		</div>
+	</div>
+</body>
+</html>

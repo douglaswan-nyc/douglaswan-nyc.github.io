@@ -1,0 +1,137 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<META HTTP-EQUIV="CACHE-CONTROL" CONTENT="NO-CACHE">
+<META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
+<html>
+<head>
+  <title>Douglas Wan - Portfolio</title>
+  <link href='http://fonts.googleapis.com/css?family=Lato:400,700' rel='stylesheet' type='text/css'>
+  <style>
+		#divMainBody {
+			display: flex;
+			justify-content: center;
+	  }
+    .portfolioBody {
+			line-height: 1em;
+      font-size: 14px;
+      margin: 5px;
+      width: 960px;
+			overflow: auto;
+  	}
+    .portfolioToolbar {
+			display: flex;
+			margin-bottom: 6px;
+		}
+    .portfolioPage {
+			flex: 1;
+			text-align: center;
+	  }	
+    #portfolioPageSelect:focus-visible {
+			outline: none; 
+	  }	
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+          integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+          crossorigin="anonymous"></script>
+  <script>
+		var maxPage = 13;
+		var zoomed = true;
+		var pageSelect;
+		var btnPrev;
+		var btnNext;
+		var btnZoom;
+		var slideImage;
+		
+		function doPageSelect() {
+			var currentPage = parseInt(pageSelect.val());
+			slideImage.attr("src", "Slide"+ currentPage + ".JPG");
+			btnPrev.prop("disabled", (currentPage <= 1));
+			btnNext.prop("disabled", (currentPage >= maxPage));
+		  pageVisit("DW-Portfolio-page"+ currentPage);
+			pageSelect.focus();
+	  }	
+		function doBtnPrev(e) {
+			var currentPage = parseInt(pageSelect.val());
+			currentPage = currentPage - 1;
+			if (currentPage < 1) currentPage = 1;
+			pageSelect.val(currentPage);
+			doPageSelect();
+	  }
+		function doBtnNext(e) {
+			var currentPage = parseInt(pageSelect.val());
+			currentPage = currentPage + 1;
+			if (currentPage > maxPage) currentPage = maxPage;
+			pageSelect.val(currentPage);
+			doPageSelect();
+	  }
+		function doBtnZoom(e) {
+			zoomed = !zoomed;
+			if (zoomed) {
+			  slideImage.css({'width': '960px'});
+				btnZoom.css({'background-color': 'white'});
+			}
+			else {
+			  slideImage.css({'width': '100%'});
+				btnZoom.css({'background-color': ''});
+			}	
+	  }
+		$(function() {
+			var ts = new Date().valueOf();
+			
+			var cssFile = "http://dyw.freepage.cc/portfolio/common.css?"+ ts;
+			$("<link/>", {
+				rel: "stylesheet",
+				type: "text/css",
+				href: cssFile
+			}).appendTo("head");
+			
+			var jsFile = "http://dyw.freepage.cc/portfolio/common.js?"+ ts;
+			$.getScript(jsFile, function( data, textStatus, jqxhr ) {
+				home_getTopBar($("#divTopBar"));
+			});
+			
+			pageSelect = $("#portfolioPageSelect");
+			for (var i=1; i<=maxPage; i++) {
+				pageSelect.append($("<option />").val(i).text(i));
+			}
+			
+			btnPrev = $("#btnPrev");
+			btnNext = $("#btnNext");
+			btnZoom = $("#btnZoom");
+			btnZoom.css({'background-color': 'white'});
+			slideImage = $("#slideImage");
+    });
+    
+		// preload images
+		var arrImages = [];
+		for (var i=1; i<=maxPage; i++) {
+			arrImages.push("Slide"+ i +".JPG");
+		}	
+		$(arrImages).each(function(){
+			$('<img/>')[0].src = this;
+		});
+  </script>
+</head>
+<body>
+	<div id="divMain"> 
+		<div id="divTopBar"></div>
+		<div id="divMainBody">
+			<div class="portfolioBody">
+			  <div class="portfolioToolbar">
+			    <button id="btnPrev" onclick="doBtnPrev();" disabled=true>Prev</button>
+			    <span class="portfolioPage">Slide 
+			      <select id="portfolioPageSelect" onchange="doPageSelect();"></select>
+			      /13
+						&nbsp; &nbsp; 
+					  <button id="btnZoom" onclick="doBtnZoom();">Zoom</button>
+				  </span>
+			    <button id="btnNext" onclick="doBtnNext();">Next</button>
+			  </div>
+			  <div class="slideBody" style="overflow: auto">
+					<img id="slideImage" src="Slide1.JPG" />
+			  </div>
+			</div>
+		
+		</div>
+	</div>
+</body>
+</html>
