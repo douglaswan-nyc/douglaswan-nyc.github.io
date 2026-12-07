@@ -77,14 +77,14 @@
 		$(function() {
 			var ts = new Date().valueOf();
 			
-			var cssFile = "http://dyw.freepage.cc/portfolio/common.css?"+ ts;
+			var cssFile = "https://douglaswan-nyc.github.io/portfolio/common.css?"+ ts;
 			$("<link/>", {
 				rel: "stylesheet",
 				type: "text/css",
 				href: cssFile
 			}).appendTo("head");
 			
-			var jsFile = "http://dyw.freepage.cc/portfolio/common.js?"+ ts;
+			var jsFile = "https://douglaswan-nyc.github.io/portfolio/common.js?"+ ts;
 			$.getScript(jsFile, function( data, textStatus, jqxhr ) {
 				home_getTopBar($("#divTopBar"));
 			});
